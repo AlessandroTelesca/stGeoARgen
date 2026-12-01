@@ -27,6 +27,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
+        with:
+          # *.glb liegen in Git LFS – ohne lfs: true landen nur die ~130-Byte-Pointerdateien im Build
+          lfs: true
 
       - name: Select deploy target
         id: target
@@ -88,6 +91,13 @@ jobs:
           VITE_EMAILJS_TEMPLATE_ID_PASSWORD_RESET: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID_PASSWORD_RESET }}
           VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
           VITE_SUPPORT_EMAIL: ${{ secrets.VITE_SUPPORT_EMAIL }}
+
+      - name: Verify no Git LFS pointers in build
+        run: |
+          if grep -rl --include='*.glb' '^version https://git-lfs.github.com/spec/v1' build/; then
+            echo "::error::Build enthält Git-LFS-Pointer statt echter 3D-Modelle (siehe oben)."
+            exit 1
+          fi
 
       - name: Install lftp
         if: steps.target.outputs.deploy == 'true'
