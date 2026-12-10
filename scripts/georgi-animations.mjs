@@ -317,6 +317,8 @@ const PALETTES = {
   night: { body: ['#0f1530', '#1e2a5a', '#2c3e7a', '#4b5fa0'], wing: ['#0b1024', '#1b2650', '#2c3e7a'], tail: '#26356b' },
   pale: { body: ['#5f7a6a', '#8aa595', '#b6ccbf', '#e3eee7'], wing: ['#5f7a6a', '#8aa595', '#b6ccbf'], tail: '#8aa595' },
   blush: { body: ['#3a1220', '#6b1d34', '#a3344f', '#e0607a'], wing: ['#2e0e19', '#5e1a2e', '#9b2f48'], tail: '#be3455' },
+  // flat white silhouette for the small green avatar circle (like Logo.svg with the invert filter)
+  white: { body: ['#ffffff', '#ffffff', '#ffffff', '#ffffff'], wing: ['#d9efda', '#d9efda', '#d9efda'], tail: '#ffffff' },
   love: { body: ['#1d1b1b', '#182f17', '#16641a', '#2fa034'], wing: ['#0e100d', '#1b3a1a', '#0e6211'], tail: '#ec4899' },
 };
 const fmt = (n) => +n.toFixed(3);
@@ -358,7 +360,7 @@ function synced(poses, dur) {
  *   layers                markup in Georgi's own coordinates, drawn over him (flame, ...)
  */
 function build({ name, title, dur, keys, extras = '', defsExtra = '', viewBox = '-7 -8 67 71', width = 134, height = 142,
-  stage = false, rotCenter = [26, 34], shadow = false, behind = () => '', front = () => '', layers = () => '' }) {
+  stage = false, rotCenter = [26, 34], shadow = false, behind = () => '', front = () => '', layers = () => '', eyeFill = '#fff' }) {
   const poses = resolve(keys);
   const anim = morph(name, poses, dur);
   const d = (fn, base) => poses.map((p) => pathFromPoints(fn(p, base)));
@@ -380,7 +382,7 @@ function build({ name, title, dur, keys, extras = '', defsExtra = '', viewBox = 
   let character = `<path fill="url(#g-wing)" d="${wing[0]}">${anim(wing)}</path>
 <path fill="${palOf(poses[0]).tail}" d="${tail[0]}">${anim(tail)}${pal ? sync.attr('fill', (p) => palOf(p).tail) : ''}</path>
 <path fill="url(#g-body)" d="${body[0]}">${anim(body)}</path>
-<path fill="#fff" d="${eye[0]}">${anim(eye)}</path>
+<path fill="${eyeFill}" d="${eye[0]}">${anim(eye)}</path>
 ${hasTear ? `<path fill="#8fd3ff" stroke="#fff" stroke-width="0.25" d="${tear[0]}" opacity="0">${anim(tear)}<animate attributeName="opacity" dur="${dur}s" repeatCount="indefinite" calcMode="spline" keyTimes="${times}" keySplines="${splines}" values="${tearOpacity}"/></path>` : ''}`;
 
   let ground = '';
@@ -1442,6 +1444,43 @@ more.push({
     ...[0, 1, 2].map((k) => particle(6, 0.46 + k * 0.05, 0.16, [24 + k * 6, 4], [20 + k * 8, -16], '#f3d1d9', 'dot', 3, 0, 0)),
   ].join('\n'),
 });
+
+// Small white Georgi for the green avatar circle of the speech bubble (src/components/Georgi.tsx):
+// he hops and waves with a "!" to draw attention to his message, then rests for a moment.
+{
+  const dur = 2.8;
+  const UP = { arm: -28, armLift: 5, lean: -4, head: -6, jaw: 12 };
+  const DOWN = { arm: -10, armLift: 2.5, lean: 3, head: -1, jaw: 9 };
+  const tip = clawTip(UP);
+  const bang = '<g fill="#fff"><path d="M-1.5 -9.5h3l-0.7 7.6h-1.6z"/><circle cy="1.4" r="1.6"/></g>';
+  const keys = [
+    { t: 0 },
+    { t: 0.06, sy: 0.9, sx: 1.06, eyeOpen: 1.2 },
+    { t: 0.14, ...UP, ty: -6, sy: 1.06, eyeOpen: 1.35, wing: 20, tail: 10 },
+    { t: 0.22, ...DOWN, sx: 1.05, sy: 0.94 },
+    { t: 0.29, ...UP },
+    { t: 0.36, ...DOWN },
+    { t: 0.43, ...UP },
+    { t: 0.5, ...DOWN, sy: 0.92, sx: 1.05 },
+    { t: 0.58, ...UP, ty: -5, sy: 1.05, eyeOpen: 1.3, wing: 18, tail: 8 },
+    { t: 0.66, sx: 1.04, sy: 0.95, jaw: 7, happy: 0.6 },
+    { t: 0.76, jaw: 4, happy: 0.5 },
+    { t: 0.94 },
+    { t: 0.97, eyeOpen: 0.08 },
+    { t: 1 },
+  ].map((k) => ({ pal: 'white', ...k }));
+  const flashes = [[0, 0]];
+  for (const a of [0.14, 0.29, 0.43, 0.58]) flashes.push([a - 0.02, 0], [a, 1], [a + 0.05, 0]);
+  flashes.push([1, 0]);
+  animations.push({
+    name: 'attention-badge', title: 'Georgi macht auf etwas aufmerksam', dur, keys,
+    viewBox: '-12 -14 80 80', width: 48, height: 48, eyeFill: '#0C690F',
+    layers: () => strokes(fmt(tip[0]), fmt(tip[1]), [-75, -40, -5], 2.8, 6.5, '#fff', dur,
+      flashes.map((q) => q[0]).join(';'), flashes.map((q) => q[1]).join(';'), 1.5),
+    extras: pop(dur, 0.1, 0.72, 50, 3, `<g transform="scale(0.85)">${bang}</g>`),
+  });
+}
+
 animations.push(...more);
 
 export { build, BODY, deformBody, REST };
