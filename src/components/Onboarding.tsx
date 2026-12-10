@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { ChevronRight, ChevronLeft, Trophy, Map, ScanLine, Gift } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { asset } from '../lib/asset';
@@ -15,6 +15,8 @@ export function Onboarding({ onComplete, onSkip }: OnboardingProps) {
   const { t } = useLanguage();
   const [currentStep, setCurrentStep] = useState(0);
   const [direction, setDirection] = useState(0);
+  // SMIL-Animationen lassen sich per CSS nicht stoppen: bei reduzierter Bewegung das statische Logo zeigen
+  const reduceMotion = useReducedMotion();
 
   const steps = [
     { id: 1, title: t('onboardingStep1Title'), description: t('onboardingStep1Description'), georgiMessage: t('georgiOnboardingStep1'), Icon: null },
@@ -91,11 +93,18 @@ export function Onboarding({ onComplete, onSkip }: OnboardingProps) {
               >
                 <span className="absolute inset-0 -m-6 rounded-full bg-white/10" aria-hidden="true" />
                 <span className="absolute inset-0 -m-12 rounded-full bg-white/[0.06]" aria-hidden="true" />
-                <span className="relative w-28 h-28 rounded-full bg-white flex items-center justify-center shadow-lg">
+                <span className="relative w-28 h-28 rounded-full bg-white flex items-center justify-center shadow-lg overflow-hidden">
                   {StepIcon ? (
                     <StepIcon className="w-12 h-12 text-primary" strokeWidth={1.75} />
-                  ) : (
+                  ) : reduceMotion ? (
                     <img src={asset('/Logo.svg')} alt="" className="w-16 h-16 object-contain" />
+                  ) : (
+                    // Animierte Begrüßung (Bühne 120×96), so platziert, dass Georgi im Kreis sitzt; der Kreis schneidet den Rest ab
+                    <img
+                      src={asset('/georgi/georgi-greeting-v2.svg')}
+                      alt=""
+                      className="absolute left-1/2 top-1/2 w-[150px] max-w-none h-[120px] -translate-x-[48%] -translate-y-[60%] pointer-events-none"
+                    />
                   )}
                 </span>
                 {StepIcon && (
