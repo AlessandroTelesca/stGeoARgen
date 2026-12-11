@@ -243,7 +243,7 @@ function formatStationRow(array $row): array {
         ];
     }
 
-    // Module (JSON-Array, siehe src/stationModules/types.ts); null = ältere Station ohne Module
+    // Module (JSON-Array, siehe src/types/stationModules.ts); null = ältere Station ohne Module
     $modules = json_decode($row['modules'] ?? '', true);
     if (!is_array($modules) || !array_is_list($modules)) {
         $modules = null;

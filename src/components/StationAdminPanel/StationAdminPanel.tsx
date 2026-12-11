@@ -18,10 +18,10 @@ import {
   type CustomPath,
   type CustomStation,
 } from '../../services/api';
-import { STATION_TEMPLATES, modulesFromTemplate } from '../../stationModules/meta';
-import type { MediaKind } from '../../stationModules/types';
-import { readGlbHeader } from '../../ar/glbHeader';
-import type { ARChromeProps } from '../../stationModules/player/contract';
+import { STATION_TEMPLATES, modulesFromTemplate } from './moduleMeta';
+import type { MediaKind } from '../../types/stationModules';
+import { readGlbHeader } from '../../ARbackend/glbHeader';
+import type { ARChromeProps } from '../../ARbackend/stationPlayer/contract';
 import { FieldError, MAX_PANORAMA_EDGE, prepareImage, type ImageItem } from './adminFormParts';
 import { Breadcrumbs, type Crumb } from './adminUi';
 import { LeaveDialog } from './LeaveDialog';

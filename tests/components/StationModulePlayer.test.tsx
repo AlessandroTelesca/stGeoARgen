@@ -2,15 +2,15 @@
 import { describe, test, expect, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { StationModulePlayer } from '../../src/stationModules/player/StationModulePlayer';
-import type { ARChromeProps, PlayerStation } from '../../src/stationModules/player/contract';
-import type { StationModule } from '../../src/stationModules/types';
+import { StationModulePlayer } from '../../src/ARbackend/stationPlayer/StationModulePlayer';
+import type { ARChromeProps, PlayerStation } from '../../src/ARbackend/stationPlayer/contract';
+import type { StationModule } from '../../src/types/stationModules';
 
 // Schätzfragen-Player durch einen Stub ersetzen, der Ergebnisse meldet und Neuaufbauten zählt
 const mounts = vi.hoisted(() => ({ n: 0 }));
-vi.mock('../../src/stationModules/player/players', async (importOriginal) => {
+vi.mock('../../src/ARbackend/stationPlayer/players', async (importOriginal) => {
   const React = await import('react');
-  const actual = await importOriginal<typeof import('../../src/stationModules/player/players')>();
+  const actual = await importOriginal<typeof import('../../src/ARbackend/stationPlayer/players')>();
   function StubEstimate({ continueLabel, onContinue, onResult }: { continueLabel: string; onContinue: () => void; onResult?: (r: { correct: number; total: number }) => void }) {
     const [mount] = React.useState(() => ++mounts.n);
     return React.createElement(

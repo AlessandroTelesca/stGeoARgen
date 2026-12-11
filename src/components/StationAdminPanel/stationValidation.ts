@@ -1,8 +1,8 @@
 import type { CustomPath } from '../../services/api';
-import { MAX_MODULES_PER_STATION } from '../../stationModules/types';
-import { MODULE_META, type DraftModule } from '../../stationModules/meta';
-import { MODULE_EDITORS } from '../../stationModules/editor/registry';
-import type { ModuleErrors } from '../../stationModules/editor/types';
+import { MAX_MODULES_PER_STATION } from '../../types/stationModules';
+import { MODULE_META, type DraftModule } from './moduleMeta';
+import { MODULE_EDITORS } from './moduleEditors/registry';
+import type { ModuleErrors } from './moduleEditors/types';
 import type { ImageItem } from './adminFormParts';
 
 export type BaseErrors = Partial<Record<'pathId' | 'titleDe' | 'descriptionDe' | 'longDescriptionDe' | 'points' | 'location' | 'cover' | 'modules', string>>;

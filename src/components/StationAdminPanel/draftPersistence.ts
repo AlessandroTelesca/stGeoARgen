@@ -1,5 +1,5 @@
-import { mapModuleMedia } from '../../stationModules/types';
-import type { DraftMedia } from '../../stationModules/meta';
+import { mapModuleMedia } from '../../types/stationModules';
+import type { DraftMedia } from './moduleMeta';
 import type { ImageItem } from './adminFormParts';
 import type { StationDraft } from './StationEditor';
 

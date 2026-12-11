@@ -3,8 +3,8 @@ import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { PhonePreview, STATION_PAGE } from '../../src/components/StationAdminPanel/PhonePreview';
-import type { ARChromeProps } from '../../src/stationModules/player/contract';
-import type { StationModule } from '../../src/stationModules/types';
+import type { ARChromeProps } from '../../src/ARbackend/stationPlayer/contract';
+import type { StationModule } from '../../src/types/stationModules';
 
 const chrome: ARChromeProps = {
   username: 'Lena',

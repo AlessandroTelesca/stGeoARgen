@@ -23,9 +23,9 @@ import { Login } from './components/Login';
 import { Register } from './components/Register';
 import { ForgotPassword } from './components/ForgotPassword';
 import { ARProximityGate } from './components/ARComponents/ARProximityGate';
-import type { ARChromeProps, PlayerStation } from './stationModules/player/contract';
-import { isArModuleType } from './stationModules/meta';
-import { mapModuleMedia } from './stationModules/types';
+import type { ARChromeProps, PlayerStation } from './ARbackend/stationPlayer/contract';
+import { isArModuleType } from './components/StationAdminPanel/moduleMeta';
+import { mapModuleMedia } from './types/stationModules';
 import { getStationCoordinates, type StationCoordinates } from './data/stationsConfig';
 import { PathCompletionCelebration } from './components/PathCompletionCelebration';
 import { PostOnboardingLoginPrompt } from './components/PostOnboardingLoginPrompt';
@@ -48,7 +48,7 @@ const PhonomuseumView = lazy(() => import('./components/ARComponents/phonomuseum
 const GlockenspielView = lazy(() => import('./components/ARComponents/glockenspiel/glockenspiel.tsx').then((m) => ({ default: m.GlockenspielView })));
 const BahnhofView = lazy(() => import('./components/ARComponents/bahnhof/bahnhof.tsx').then((m) => ({ default: m.BahnhofView })));
 const QRScanner = lazy(() => import('./components/QRScanner').then((m) => ({ default: m.QRScanner })));
-const StationModulePlayer = lazy(() => import('./stationModules/player/StationModulePlayer').then((m) => ({ default: m.StationModulePlayer })));
+const StationModulePlayer = lazy(() => import('./ARbackend/stationPlayer/StationModulePlayer').then((m) => ({ default: m.StationModulePlayer })));
 const SchwarzesTorView = lazy(() => import('./components/ARComponents/schwarzesTor/schwarzesTor.tsx').then((m) => ({ default: m.SchwarzesTorView })));
 
 // Selten genutzte Ansichten ebenfalls erst bei Bedarf laden

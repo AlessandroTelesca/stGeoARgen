@@ -26,21 +26,23 @@ St.GeoARgen is a **student project of Hochschule Furtwangen University (HFU)**, 
 src/
 ├── components/           # React components (views, cards, dialogs)
 │   ├── ARComponents/    # AR-specific components and 3D visualizations
+│   ├── StationAdminPanel/ # Stationsverwaltung; moduleMeta.ts (Modulkatalog, Vorlagen)
+│   │   └── moduleEditors/ # Editoren der Stationsmodule
 │   ├── figma/          # Figma-integrated UI components
 │   └── ui/             # Reusable UI components (buttons, cards, etc.)
-├── ARbackend/          # AR visualization and WebXR logic
-├── ar/                 # AR-Kern der Stationsmodule (WebGL-Bühne, Eingabe, Winkel, GLB-Laden)
-├── stationModules/     # Modultypen der Stationen: Datenmodell, Editor, Player
+├── ARbackend/          # AR visualization and WebXR logic, AR-Kern (WebGL-Bühne, Eingabe, Winkel, GLB-Laden)
+│   ├── ui/             # AR-Overlays (Fadenkreuz, Marker, Infoblätter)
+│   └── stationPlayer/  # Spielt die Module der Custom-Stationen ab (modules/: ein Player je Modultyp)
 ├── data/               # Station and path configuration
 ├── styles/             # Global CSS styles
-├── types/              # TypeScript type definitions
+├── types/              # TypeScript type definitions (stationModules.ts: Datenmodell der Module)
 └── App.tsx             # Main application routing
 tests/                  # Unit and component tests
 ```
 
-### AR-Kern (`src/ar/`)
+### AR-Kern (`src/ARbackend/`)
 
-Die AR-Module (AR-Rundumblick, AR-Entdecken, 3D-Modell) laufen auf einer gemeinsamen WebGL-Bühne: `ArStageSession` ([src/ar/ArStageSession.ts](src/ar/ArStageSession.ts)) rendert wahlweise ein 360°-Bild, das Kamerabild oder einen neutralen Hintergrund. Die Blickrichtung kommt per Lagesensor (Handy) oder per Ziehen/Pfeiltasten (Rechner, Vorschau; [src/ar/inputs.ts](src/ar/inputs.ts)). Konvention ([src/ar/angles.ts](src/ar/angles.ts)): yaw positiv = nach rechts, die Bildmitte des 360°-Bilds ist der Startblick (yaw 0). three.js wird nur lazy geladen, die Player der AR-Module werden erst beim Aufruf nachgeladen (`*Lazy.tsx` in `src/stationModules/player/modules/`). GLB-Modelle werden über [src/ar/loadGlb.ts](src/ar/loadGlb.ts) geladen, DRACO-Decoder aus `public/draco/`.
+Die AR-Module (AR-Rundumblick, AR-Entdecken, 3D-Modell) laufen auf einer gemeinsamen WebGL-Bühne: `ArStageSession` ([src/ARbackend/ArStageSession.ts](src/ARbackend/ArStageSession.ts)) rendert wahlweise ein 360°-Bild, das Kamerabild oder einen neutralen Hintergrund. Die Blickrichtung kommt per Lagesensor (Handy) oder per Ziehen/Pfeiltasten (Rechner, Vorschau; [src/ARbackend/inputs.ts](src/ARbackend/inputs.ts)). Konvention ([src/ARbackend/angles.ts](src/ARbackend/angles.ts)): yaw positiv = nach rechts, die Bildmitte des 360°-Bilds ist der Startblick (yaw 0). three.js wird nur lazy geladen, die Player der AR-Module werden erst beim Aufruf nachgeladen (`*Lazy.tsx` in `src/ARbackend/stationPlayer/modules/`). GLB-Modelle werden über [src/ARbackend/loadGlb.ts](src/ARbackend/loadGlb.ts) geladen, DRACO-Decoder aus `public/draco/`.
 
 ## Getting Started
 
@@ -150,7 +152,7 @@ Neue API-Endpunkte:
 
 **Ohne Code (Stationsverwaltung):** Unter *Einstellungen → Verwaltung → Stationen verwalten* (`/admin/stations`) baut man ganze Themenpfade auf. Jede Seite hat eine eigene URL mit Breadcrumbs (`/admin/stations/p/<pfad>/s/<id>`); auf breiten Bildschirmen zeigt eine Seitenleiste alle Pfade mit Stationszahl. Die Pfadseite zeigt die Stationen als nummerierte Spur und auf einer Karte (Leaflet/OpenStreetMap, nur im Admin-Bereich), Reihenfolge per Pfeilen, Pfade und Stationen lassen sich als **Entwurf** verbergen.
 
-Eine Station besteht aus Grunddaten (Titelbild, Texte DE/EN, Standort per Karte, Punkte, Akzentfarbe) und einem **Ablauf aus Modulen**, die vor Ort nacheinander abgespielt werden (Route `/ar/station/<id>`). Verfügbare Module (Reihenfolge wie in `MODULE_ORDER` in [src/stationModules/meta.ts](src/stationModules/meta.ts)):
+Eine Station besteht aus Grunddaten (Titelbild, Texte DE/EN, Standort per Karte, Punkte, Akzentfarbe) und einem **Ablauf aus Modulen**, die vor Ort nacheinander abgespielt werden (Route `/ar/station/<id>`). Verfügbare Module (Reihenfolge wie in `MODULE_ORDER` in [src/components/StationAdminPanel/moduleMeta.ts](src/components/StationAdminPanel/moduleMeta.ts)):
 
 - **Erzähltext** – Text mit optionalem Bild, sachlich, von Georgi erzählt oder als Zitat
 - **Bildfolge** – bis zu 10 Bilder mit Text zum Durchblättern
@@ -167,7 +169,7 @@ Eine Station besteht aus Grunddaten (Titelbild, Texte DE/EN, Standort per Karte,
 - **Vor-Ort-Rätsel** – die Antwort steht nur vor Ort, etwa eine Jahreszahl über der Tür
 - **Reihenfolge** – Ereignisse oder Arbeitsschritte in die richtige Reihenfolge tippen
 
-Neue Stationen starten aus **Vorlagen** (Zeitreise, Rundumblick, Bildergeschichte, Hörstation, Rätselstation, Entdecken). Datenmodell: [src/stationModules/types.ts](src/stationModules/types.ts) (Frontend) und [api/station_modules_lib.php](api/station_modules_lib.php) (Prüfung), gespeichert als JSON in `custom_stations.modules`. Ältere Stationen (Bildfolge/360°-Quiz) werden automatisch als Module angezeigt.
+Neue Stationen starten aus **Vorlagen** (Zeitreise, Rundumblick, Bildergeschichte, Hörstation, Rätselstation, Entdecken). Datenmodell: [src/types/stationModules.ts](src/types/stationModules.ts) (Frontend) und [api/station_modules_lib.php](api/station_modules_lib.php) (Prüfung), gespeichert als JSON in `custom_stations.modules`. Ältere Stationen (Bildfolge/360°-Quiz) werden automatisch als Module angezeigt.
 
 **Akzentfarbe:** Pro Station wählt man eine Farbe aus einer kuratierten Auswahl; alle Töne werden daraus abgeleitet und der Kontrast wird automatisch gesichert ([src/lib/stationTheme.ts](src/lib/stationTheme.ts)). Ohne Auswahl gilt das Standard-Tannengrün. Gespeichert in `custom_stations.color`.
 
@@ -192,7 +194,7 @@ Einrichtung auf dem PHP-Server:
 
 ## Bekannte Einschränkungen
 
-- **360°-Hintergründe der fest eingebauten Stationen** (Bahnhof, Glockenspiel, Phonomuseum, Schwarzes Tor): `GyroARVisualizer.setPanoramaBackground` rendert die Kugel standardmäßig mit `BackSide` ohne Spiegelkorrektur, das Bild erscheint von innen seitenverkehrt. Marker und Hotspots dieser Stationen sind darauf abgestimmt, deshalb bleibt es dort so. Der AR-Rundumblick aus der Stationsverwaltung nutzt `setPanoramaBackground(…, { correctOrientation: true })` und damit dieselbe Kugel wie der AR-Kern ([src/ar/panoramaSphere.ts](src/ar/panoramaSphere.ts)): Bild richtig herum, Bildmitte = Startblick, Tafeln auf Handy und Rechner an derselben Bildstelle.
+- **360°-Hintergründe der fest eingebauten Stationen** (Bahnhof, Glockenspiel, Phonomuseum, Schwarzes Tor): `GyroARVisualizer.setPanoramaBackground` rendert die Kugel standardmäßig mit `BackSide` ohne Spiegelkorrektur, das Bild erscheint von innen seitenverkehrt. Marker und Hotspots dieser Stationen sind darauf abgestimmt, deshalb bleibt es dort so. Der AR-Rundumblick aus der Stationsverwaltung nutzt `setPanoramaBackground(…, { correctOrientation: true })` und damit dieselbe Kugel wie der AR-Kern ([src/ARbackend/panoramaSphere.ts](src/ARbackend/panoramaSphere.ts)): Bild richtig herum, Bildmitte = Startblick, Tafeln auf Handy und Rechner an derselben Bildstelle.
 
 ## Resources
 

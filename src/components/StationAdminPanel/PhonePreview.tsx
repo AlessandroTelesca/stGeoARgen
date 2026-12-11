@@ -1,11 +1,11 @@
 import { Component, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Home, Hand, Pencil, Play, Smartphone } from 'lucide-react';
 import { LanguageOverride, useLanguage } from '../../contexts/LanguageContext';
-import { MODULE_META } from '../../stationModules/meta';
-import { StationModulePlayer } from '../../stationModules/player/StationModulePlayer';
-import type { StationModulePlayerProps } from '../../stationModules/player/contract';
+import { MODULE_META } from './moduleMeta';
+import { StationModulePlayer } from '../../ARbackend/stationPlayer/StationModulePlayer';
+import type { StationModulePlayerProps } from '../../ARbackend/stationPlayer/contract';
 import type { StationCoordinates } from '../../data/stationsConfig';
-import type { StationModule } from '../../stationModules/types';
+import type { StationModule } from '../../types/stationModules';
 import { stableHash } from '../../lib/stableHash';
 import { StationDetail } from '../StationDetail';
 

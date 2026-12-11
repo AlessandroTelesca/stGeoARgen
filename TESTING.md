@@ -74,8 +74,8 @@ npm test:coverage -- --run
 
 **247 passing tests** across 43 test files (as of the station-modules-ar branch), covering:
 - Components (`tests/components/`) – incl. station module player, admin phone preview
-- Station modules (`tests/stationModules/`) – AR discovery, 3D model, sound quiz, pass thresholds, numeric answers, preview keys
-- AR core (`tests/ar/`) – angle conventions (verified against the three.js sphere), gaze selection, dwell timer, GLB header, input
+- Station modules (`tests/stationPlayer/`) – AR discovery, 3D model, sound quiz, pass thresholds, numeric answers, preview keys
+- AR core (`tests/ARbackend/`) – angle conventions (verified against the three.js sphere), gaze selection, dwell timer, GLB header, input
 - Admin, services and lib (`tests/admin/`, `tests/services/`, `tests/lib/`) – station validation, data normalisation, accent colour contrast
 - SEO (`tests/seo/`)
 

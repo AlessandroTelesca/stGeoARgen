@@ -29,17 +29,17 @@ import {
   type CustomStation,
   type CustomStationInput,
 } from '../../services/api';
-import { MAX_MODULES_PER_STATION, mapModuleMedia, pickLang, type MediaKind, type StationModule } from '../../stationModules/types';
-import { MODULE_META, isArModuleType, type DraftMedia, type DraftModule } from '../../stationModules/meta';
-import { MODULE_EDITORS } from '../../stationModules/editor/registry';
-import type { ModuleEditorProps, ModuleErrors } from '../../stationModules/editor/types';
-import { LocalizedInput, LocalizedTextarea } from '../../stationModules/editor/fields';
-import { StationModulePlayer } from '../../stationModules/player/StationModulePlayer';
+import { MAX_MODULES_PER_STATION, mapModuleMedia, pickLang, type MediaKind, type StationModule } from '../../types/stationModules';
+import { MODULE_META, isArModuleType, type DraftMedia, type DraftModule } from './moduleMeta';
+import { MODULE_EDITORS } from './moduleEditors/registry';
+import type { ModuleEditorProps, ModuleErrors } from './moduleEditors/types';
+import { LocalizedInput, LocalizedTextarea } from './moduleEditors/fields';
+import { StationModulePlayer } from '../../ARbackend/stationPlayer/StationModulePlayer';
 import { setUnsavedGuard } from '../../lib/unsavedChanges';
 import { DEFAULT_STATION_ACCENT, ensureContrast } from '../../lib/stationTheme';
 import { useDialogFocus } from '../../lib/useDialogFocus';
 import { LanguageOverride } from '../../contexts/LanguageContext';
-import type { ARChromeProps } from '../../stationModules/player/contract';
+import type { ARChromeProps } from '../../ARbackend/stationPlayer/contract';
 import { FieldError, FormSection, SubmitFeedback, inputClass, useScrollToFirstError, type ImageItem } from './adminFormParts';
 import { ConfirmDialog, DraftChip, ease } from './adminUi';
 import { AdminMap, type MapMarker } from './AdminMap';

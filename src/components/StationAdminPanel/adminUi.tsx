@@ -2,8 +2,8 @@ import { Fragment, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ChevronRight, EyeOff, Trash2 } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { MODULE_META } from '../../stationModules/meta';
-import type { ModuleType } from '../../stationModules/types';
+import { MODULE_META } from './moduleMeta';
+import type { ModuleType } from '../../types/stationModules';
 
 /** Gemeinsame Bausteine der Stationsverwaltung (Navigation, Status, Dialoge). */
 
