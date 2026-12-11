@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import { useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -15,6 +15,8 @@ interface GeorgiProps {
 export function Georgi({ message, show, onClose, position = 'bottom-right', autoHide = false }: GeorgiProps) {
   const [dismissed, setDismissed] = useState(false);
   const { t } = useLanguage();
+  // SMIL-Animationen lassen sich per CSS nicht stoppen: bei reduzierter Bewegung das statische Logo zeigen
+  const reduceMotion = useReducedMotion();
 
   const handleClose = () => {
     setDismissed(true);
@@ -56,7 +58,12 @@ export function Georgi({ message, show, onClose, position = 'bottom-right', auto
                 transition={{ duration: 0.9, delay: 0.15, ease: 'easeOut' }}
               >
                 <div className="brand-gradient w-12 h-12 rounded-full flex items-center justify-center shadow-primary">
-                  <img src={asset('/Logo.svg')} alt="Georgi" style={{ width: '28px', height: '28px', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                  {reduceMotion ? (
+                    <img src={asset('/Logo.svg')} alt="Georgi" style={{ width: '28px', height: '28px', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                  ) : (
+                    // Hüpft und winkt mit „!“, um auf die Nachricht aufmerksam zu machen
+                    <img src={asset('/georgi/georgi-attention-badge.svg')} alt="Georgi" className="w-12 h-12 rounded-full" />
+                  )}
                 </div>
               </motion.div>
 
