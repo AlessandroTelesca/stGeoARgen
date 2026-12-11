@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { motion } from 'motion/react';
 import { ChevronRight, LayoutTemplate, Plus } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { MODULE_META, STATION_TEMPLATES } from '../../stationModules/meta';
+import { MODULE_META, STATION_TEMPLATES } from './moduleMeta';
 import { PageIntro } from '../PageHeader';
 import { ModuleIllustration } from './ModuleIllustration';
 import { ease } from './adminUi';

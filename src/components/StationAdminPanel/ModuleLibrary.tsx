@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Plus, X } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { MODULE_CATEGORIES, MODULE_META, MODULE_ORDER, type DraftModule } from '../../stationModules/meta';
-import type { ModuleType } from '../../stationModules/types';
+import { MODULE_CATEGORIES, MODULE_META, MODULE_ORDER, type DraftModule } from './moduleMeta';
+import type { ModuleType } from '../../types/stationModules';
 import { ModuleIllustration } from './ModuleIllustration';
 import { ease } from './adminUi';
 

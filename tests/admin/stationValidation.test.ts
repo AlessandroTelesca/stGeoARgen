@@ -1,7 +1,7 @@
 /// <reference types="vitest" />
 import { describe, test, expect } from 'vitest';
 import { validateStationDraft } from '../../src/components/StationAdminPanel/stationValidation';
-import type { DraftModule } from '../../src/stationModules/meta';
+import type { DraftModule } from '../../src/components/StationAdminPanel/moduleMeta';
 import type { CustomPath } from '../../src/services/api';
 
 // Schlüssel als Text zurückgeben, Platzhalter mit anhängen

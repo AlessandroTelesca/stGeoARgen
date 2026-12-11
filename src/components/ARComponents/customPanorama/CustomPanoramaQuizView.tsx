@@ -9,7 +9,7 @@ import { GyroARVisualizer } from '../../../ARbackend/GyroARVisualizer';
 import type { ARInitOptions } from '../../../ARbackend/ARVisualizer';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { isIOSDevice } from '../../../lib/device';
-import { CompassHeading, compassYawCorrection, headingDelta, type CompassReading } from '../../../ar/compass';
+import { CompassHeading, compassYawCorrection, headingDelta, type CompassReading } from '../../../ARbackend/compass';
 import {
   PANEL_HALF_ANGLE_DEG,
   PANEL_WIDTH_VAR,

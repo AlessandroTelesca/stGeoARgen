@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { ARInitOptions, ARSession, ARVisualizer } from './ARVisualizer';
-import { createPanoramaSphere } from '../ar/panoramaSphere';
+import { createPanoramaSphere } from './panoramaSphere';
 
 export class GyroARVisualizer extends ARVisualizer implements ARSession {
 	private readonly initOptions: ARInitOptions;
@@ -74,7 +74,7 @@ export class GyroARVisualizer extends ARVisualizer implements ARSession {
 	/**
 	 * 360°-Hintergrund. Standard (fest eingebaute Stationen): BackSide-Kugel ohne Spiegelkorrektur – das Bild
 	 * erscheint von innen seitenverkehrt, Marker und Hotspots dieser Stationen sind darauf abgestimmt.
-	 * `correctOrientation`: Kugel des AR-Kerns (src/ar/panoramaSphere.ts) – Bild richtig herum, Bildmitte vorn.
+	 * `correctOrientation`: Kugel des AR-Kerns (src/ARbackend/panoramaSphere.ts) – Bild richtig herum, Bildmitte vorn.
 	 */
 	public setPanoramaBackground(texture: THREE.Texture | null, options: { correctOrientation?: boolean } = {}): void {
 		if (!this.scene) return;

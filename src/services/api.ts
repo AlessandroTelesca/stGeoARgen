@@ -3,7 +3,7 @@
  * 
  * API-URL kann ueber VITE_API_BASE_URL konfiguriert werden.
  */
-import { MODULE_TYPES, type ModuleType, type QuizQuestion, type StationModule } from '../stationModules/types';
+import { MODULE_TYPES, type ModuleType, type QuizQuestion, type StationModule } from '../types/stationModules';
 
 export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://stgeoargen.iiius.de/api').replace(/\/+$/, '');
 
@@ -387,7 +387,7 @@ export async function apiGetPointConfig(): Promise<PointConfig> {
 
 /**
  * Station, wie sie von get_custom_stations.php / admin_get_content.php / admin_save_station.php
- * geliefert wird. Der Inhalt steckt in `modules` (siehe src/stationModules/types.ts).
+ * geliefert wird. Der Inhalt steckt in `modules` (siehe src/types/stationModules.ts).
  */
 export interface CustomStation {
     id: number;

@@ -187,7 +187,7 @@ CREATE TABLE IF NOT EXISTS `glockenspiel_melodies` (
 --               'panorama_quiz'  = 360°-Bild (panorama_image) mit Quiz (quiz_questions, JSON-Array)
 -- color: nicht mehr genutzt – die Farbe kommt vom Pfad (custom_paths.color); Spalte bleibt zur Sicherheit bestehen
 -- live_camera: nur panorama_quiz – 1 = Live-Kamerabild statt 360°-Bild als Hintergrund (panorama_image dann optional)
--- modules: JSON-Array der Module der Station (siehe src/stationModules/types.ts). NULL = ältere Station:
+-- modules: JSON-Array der Module der Station (siehe src/types/stationModules.ts). NULL = ältere Station:
 --          das Frontend leitet die Module dann aus den alten Spalten (station_type, slides, quiz_* …) ab.
 --          Neu gespeicherte Stationen setzen die alten Spalten neutral und nutzen nur noch modules.
 --          Moduldateien (Bilder, Audio) liegen wie die übrigen Dateien in api/uploads/stations/.

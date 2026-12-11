@@ -1,4 +1,4 @@
-import type { ModuleType } from '../../stationModules/types';
+import type { ModuleType } from '../../types/stationModules';
 
 /**
  * Schematische Mini-Ansicht eines Modultyps (Modulbibliothek, Stationsvorlagen):

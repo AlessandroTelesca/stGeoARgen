@@ -1,7 +1,7 @@
 <?php
 /**
  * Validierung der Module einer Station (custom_stations.modules).
- * Das Format steht verbindlich in src/stationModules/types.ts.
+ * Das Format steht verbindlich in src/types/stationModules.ts.
  *
  * Diese Datei bindet nichts selbst ein: sie benutzt fail(), requiredText(), optionalText(),
  * parseQuizQuestion() und isValidStationImageName() aus custom_stations_lib.php, das sie lädt.

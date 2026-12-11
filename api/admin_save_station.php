@@ -9,7 +9,7 @@
  *       published: bool (Standard false = Entwurf),
  *       cover_image: vorhandener Dateiname | "new" (Datei im Feld "cover"),
  *       modules: [...] }   – 1 bis 12 Module in Abspielreihenfolge, Format und Grenzen siehe
- *                            src/stationModules/types.ts (Prüfung: api/station_modules_lib.php).
+ *                            src/types/stationModules.ts (Prüfung: api/station_modules_lib.php).
  *                            Medienfelder (Bilder, Audio): vorhandener Dateiname dieser Station
  *                            | "new:N" (N-te Datei aus "files[]")
  *   cover    – neues Profilbild (JPG/PNG/WebP)
